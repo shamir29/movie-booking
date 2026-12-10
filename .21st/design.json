@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "project": {
+    "name": "lumora",
+    "productType": "Cinema Ticket Booking & Entertainment Platform",
+    "stack": ["nextjs-14", "tailwind-css", "framer-motion", "gsap", "ogl", "recharts", "nestjs", "prisma"]
+  },
+  "sources": {
+    "tokens": ["apps/web/src/app/globals.css", "apps/web/tailwind.config.ts"],
+    "components": ["apps/web/src/components/ui", "apps/web/src/components/cinema"],
+    "assets": ["apps/web/src/components/brand/lumora-logo.tsx", "apps/web/public/og-image.svg"],
+    "instructions": ["docs/DECISIONS.md", "docs/REDESIGN_PLAN.md"]
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "canvas": "#07060C",
+      "surface": "#0F0D18",
+      "elevated": "#171424",
+      "brand": "#E8C27A",
+      "brandLight": "#F6E2B3",
+      "violet": "#7C5CFF",
+      "magenta": "#D946EF",
+      "ink": "#F5F3FA",
+      "inkSecondary": "#A9A3BD",
+      "success": "#34D399",
+      "warning": "#FBBF24",
+      "danger": "#F87171",
+      "info": "#60A5FA"
+    },
+    "typography": {
+      "display": "Playfair Display",
+      "heading": "Sora",
+      "body": "Inter"
+    },
+    "motion": {
+      "presets": ["hover-micro-interaction", "carousel-auto-rotation-accessible", "stagger-list-gpu", "magnetic-pull"],
+      "reducedMotionPolicy": "prefers-reduced-motion respected on every animation and WebGL shader"
+    },
+    "density": "balanced"
+  },
+  "components": {
+    "installed": ["lumora-logo", "tilt-poster-card", "text-effects", "curtain-preloader", "webgl-aurora-bg", "spotlight-cursor"],
+    "preferredPrimitives": ["Button", "Card", "Badge", "Input", "FormField", "CinematicImage"]
+  },
+  "constraints": {
+    "must": ["WCAG AA/AAA token pairs", "Color-blind-safe seat states", "Zero CLS layout shifts", "Pause carousels on hover/focus/hidden/reduced-motion"],
+    "avoid": ["AnimatePresence mode='wait' blocking route transitions", "Raw hex colors in JSX components", "layoutId triggering synchronous reflow in long grids"]
+  },
+  "decisions": [
+    "THE PRIVATE SCREENING velvet obsidian + champagne gold + electric violet palette",
+    "Desktop-only WebGL + Lenis lazy loading for mobile Lighthouse responsiveness"
+  ],
+  "generatedAt": "2026-12-08T16:50:00.000Z"
+}

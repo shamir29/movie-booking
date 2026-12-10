@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Clean Cloud Ice & Royal Cobalt Light Theme (matches CineBook reference UI) */
+:root,
+html.light {
+  color-scheme: light;
+  --bg-canvas: 244 247 251;         /* #F4F7FB Crisp Cloud Ice */
+  --bg-surface: 255 255 255;        /* #FFFFFF Pure White Cards */
+  --bg-elevated: 239 244 251;       /* #EFF4FB Soft Sky Elevated Pills */
+  --border-subtle: 226 232 240;     /* #E2E8F0 Clean Slate Hairline */
+  --text-ink: 15 23 42;             /* #0F172A Deep Navy Ink */
+  --text-ink-secondary: 71 85 105;  /* #475569 Cool Slate */
+  --text-ink-muted: 71 85 105;      /* #475569 Cool Slate */
+  --brand-primary: 37 99 235;       /* #2563EB Royal Cobalt Blue */
+  --brand-primary-light: 219 234 254;/* #DBEAFE Soft Sky Tint */
+  --brand-primary-hover: 29 78 216; /* #1D4ED8 Deep Cobalt Hover */
+  --brand-ink: 29 78 216;           /* #1D4ED8 Deep Cobalt Text */
+  --brand-foreground: 255 255 255;  /* #FFFFFF Pure White CTA Ink */
+  --gold-accent: 37 99 235;         /* #2563EB */
+  --gold-ink: 29 78 216;            /* #1D4ED8 */
+  --violet-accent: 79 70 229;       /* #4F46E5 Crisp Indigo */
+  --violet-magenta: 124 58 237;     /* #7C3AED */
+  --violet-ink: 67 56 202;          /* #4338CA */
+  --status-success: 4 120 87;       /* #047857 Crisp Emerald */
+  --status-warning: 133 77 14;      /* #854D0E Rich Amber */
+  --status-danger: 220 38 38;       /* #DC2626 Crisp Red */
+  --status-info: 29 78 216;         /* #1D4ED8 Cobalt Info */
+  --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+  --shadow-glow: 0 10px 24px -8px rgba(37, 99, 235, 0.28);
+}
+
+/* Dark Cinema Theme ("The Private Screening") */
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: 7 6 12;              /* #07060C Obsidian */
+  --bg-surface: 15 13 24;           /* #0F0D18 Velvet */
+  --bg-elevated: 23 20 36;          /* #171424 Elevated */
+  --border-subtle: 42 37 64;        /* #2A2540 Hairline */
+  --text-ink: 245 243 250;          /* #F5F3FA Ivory White */
+  --text-ink-secondary: 169 163 189;/* #A9A3BD Silver Violet */
+  --text-ink-muted: 169 163 189;
+  --brand-primary: 232 194 122;     /* #E8C27A Champagne Gold */
+  --brand-primary-light: 246 226 179;/* #F6E2B3 Bright Gold */
+  --brand-primary-hover: 246 226 179;
+  --brand-ink: 232 194 122;
+  --brand-foreground: 7 6 12;       /* #07060C Obsidian */
+  --gold-accent: 232 194 122;
+  --gold-ink: 246 226 179;
+  --violet-accent: 124 92 255;      /* #7C5CFF Electric Violet */
+  --violet-magenta: 217 70 239;     /* #D946EF Magenta */
+  --violet-ink: 196 181 253;
+  --status-success: 52 211 153;
+  --status-warning: 251 191 36;
+  --status-danger: 248 113 113;
+  --status-info: 96 165 250;
+  --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+  --shadow-glow: 0 12px 34px -10px rgba(232, 194, 122, 0.42);
+}
+
+@layer base {
+  body {
+    background-color: rgb(var(--bg-canvas));
+    color: rgb(var(--text-ink));
+    @apply antialiased transition-colors duration-300 selection:bg-brand/20 selection:text-ink;
+  }
+}
+
+/* Subtle dot/grain texture (invisible in clean daylight mode, gentle film grain in dark) */
+.film-grain {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.015) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+html.dark .film-grain {
+  background-image: radial-gradient(rgba(245, 243, 250, 0.06) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Primary CTA gradient: Crisp Cobalt Blue in light, Champagne Gold in dark */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border: 1px solid rgba(29, 78, 216, 0.25);
+}
+
+html.dark .bg-gold-gradient {
+  background: linear-gradient(135deg, #e8c27a 0%, #f6e2b3 55%, #e8c27a 100%);
+  border-color: transparent;
+}
+
+.bg-violet-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+}
+
+html.dark .bg-violet-gradient {
+  background: linear-gradient(135deg, #7c5cff 0%, #d946ef 100%);
+}
+
+/* Clean white elevated card in light mode, glassmorphic dark velvet in dark mode */
+.border-gradient-glass {
+  position: relative;
+  background: rgb(var(--bg-surface));
+  border: 1px solid rgb(var(--border-subtle));
+  box-shadow: var(--shadow-card);
+}
+
+html.dark .border-gradient-glass {
+  background: linear-gradient(180deg, rgba(23, 20, 36, 0.86) 0%, rgba(15, 13, 24, 0.92) 100%);
+  border: 1px solid rgba(232, 194, 122, 0.18);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(246, 226, 179, 0.12);
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 50%, #4f46e5 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-flow 6s linear infinite;
+}
+
+html.dark .text-shimmer {
+  background: linear-gradient(90deg, #e8c27a 0%, #f6e2b3 35%, #d946ef 70%, #e8c27a 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmer-flow {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ken-burns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer,
+  .animate-marquee,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg-canvas));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border-subtle));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--brand-primary) / 0.55);
+}

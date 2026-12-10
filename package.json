@@ -1,0 +1,32 @@
+{
+  "name": "lumora-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@lumora/api run start:dev",
+    "dev:web": "npm --workspace=@lumora/web run dev",
+    "build:shared": "npm --workspace=@lumora/shared run build",
+    "build:api": "npm --workspace=@lumora/api run build",
+    "build:web": "npm --workspace=@lumora/web run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "test:api": "npm --workspace=@lumora/api run test",
+    "test:e2e": "npm --workspace=@lumora/api run test:e2e",
+    "prisma:generate": "npm --workspace=@lumora/api run prisma:generate",
+    "prisma:migrate": "npm --workspace=@lumora/api run prisma:migrate",
+    "prisma:seed": "npm --workspace=@lumora/api run prisma:seed",
+    "lint": "npm --workspaces --if-present run lint",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "check:contrast": "node scripts/check-contrast.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2"
+  }
+}

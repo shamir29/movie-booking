@@ -1,0 +1,16 @@
+{
+  "name": "CineVerse — Book • Watch • Enjoy",
+  "short_name": "CineVerse",
+  "description": "Book movie tickets with live interactive seat maps, smart seat picking, and instant QR e-tickets.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#DC2626",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
