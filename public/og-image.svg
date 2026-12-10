@@ -1,0 +1,11 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#07060C"/>
+  <circle cx="940" cy="120" r="280" fill="#7C5CFF" fill-opacity="0.22"/>
+  <circle cx="280" cy="520" r="260" fill="#E8C27A" fill-opacity="0.16"/>
+  <rect x="96" y="180" width="96" height="96" rx="24" fill="#0F0D18" stroke="#E8C27A" stroke-width="3"/>
+  <path d="M126 206H140V245H166V258H126V206Z" fill="#F6E2B3"/>
+  <circle cx="162" cy="218" r="8" fill="#7C5CFF"/>
+  <text x="220" y="236" fill="#F5F3FA" font-family="Georgia, serif" font-size="68" font-weight="700">Lumora</text>
+  <text x="220" y="282" fill="#E8C27A" font-family="system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="4">THE PRIVATE SCREENING</text>
+  <text x="96" y="385" fill="#A9A3BD" font-family="system-ui, sans-serif" font-size="30">Velvet &amp; gold cinema • Live seat maps • AI concierge • Instant QR tickets</text>
+</svg>
